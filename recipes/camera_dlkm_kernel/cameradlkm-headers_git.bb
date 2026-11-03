@@ -7,6 +7,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 PR = "r0"
 
 FILESEXTRAPATHS:prepend := "${WORKSPACE}:"
+do_configure[noexec] = "1"
 do_compile[noexec] = "1"
 
 SRC_URI    =  "file://vendor/qcom/opensource/camera-kernel/"
