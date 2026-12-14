@@ -46,12 +46,15 @@ do_install() {
 
     install -d ${D}/usr/include/media
     install -m 0755 ${CAMERA_UAPI_DIR}/include/uapi/camera/media/*.h -D ${D}${includedir}/media/
+    install -d ${D}${includedir}/dt-bindings
+    install -m 0644 ${S}/dt-bindings/msm-camera.h ${D}${includedir}/dt-bindings/msm-camera.h
     install -m 0644 ${S}/camera-kernel.rules -D ${D}${sysconfdir}/udev/rules.d/camera-kernel.rules
 
 }
 
 FILES:${PN} += "${sysconfdir}/*"
 FILES:${PN} += "${base_libdir}/modules/${KERNEL_VERSION}/*"
+FILES:${PN} += "${includedir}/dt-bindings/msm-camera.h"
 
 do_deploy() {
     install -d ${DEPLOYDIR}/kernel_modules
